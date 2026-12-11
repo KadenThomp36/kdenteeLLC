@@ -1,16 +1,20 @@
 import Container from "@/components/ui/Container";
 import TextLink from "@/components/ui/TextLink";
+import { RunningWordmark } from "@/components/ui/Wordmark";
 import { externalUrls, mailto, site } from "@/lib/site";
 import ThemeToggle from "./ThemeToggle";
 
-// Site footer: one quiet row (stacks on mobile).
+// Site footer: the running lockup (the wordmark and the brush stroke to the container edge) in place of a
+// top rule, then one quiet row (stacks on mobile). The wordmark is hidden from assistive tech: the
+// company name is the first line of text under it.
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer>
       <Container>
-        <div className="border-t border-rule pb-10 pt-6 text-small text-graphite md:pb-12 md:pt-8">
-          <div className="flex flex-col gap-y-3 md:flex-row md:items-baseline md:gap-x-8">
+        <div className="pb-10 text-small text-graphite md:pb-12">
+          <RunningWordmark title={null} />
+          <div className="mt-6 flex flex-col md:mt-8 gap-y-3 md:flex-row md:items-baseline md:gap-x-8">
             <p className="md:mr-auto">
               {site.name}, {site.location}
             </p>

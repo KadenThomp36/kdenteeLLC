@@ -27,6 +27,12 @@
     --c-pink-deep: 173 20 87;    /* #AD1457, button hover/active only */
     --c-tape: 247 198 0;         /* #F7C600 */
     --c-white: 255 255 255;      /* text on the pink button, ::selection */
+
+    /* Primary button: ink (brand 2026-12; pink appears only as the footer's brush stroke, the hero
+       underline, the nav bar and link underlines). Defined with var() so they follow the theme. */
+    --btn-bg: rgb(var(--c-ink));
+    --btn-bg-hover: rgb(var(--c-ink) / 0.84);
+    --btn-fg: rgb(var(--c-paper));
   }
 
   /* Dark. These two blocks must stay identical (CSS cannot share one declaration block between
@@ -169,6 +175,116 @@
     top: calc(1.0714em + 4px);
     height: 1.5px;
     background: linear-gradient(rgb(var(--c-pink)) 0 0) 0 0 / 100% 1.5px no-repeat;
+  }
+
+  /* ---- The line (Kdentee brand kit 2026-12, logo/NOTES.md) ----
+     The t's crossbar carried on. It is never short: it spans the full width of what it belongs to,
+     or it isn't there. */
+
+  /* Heading rule: the section heading, then a 1px rule-colour line from its last letter to the
+     container's right edge, its top edge on the heading's x-height (0.527em in Onest). The wrapper
+     carries the heading's font size so em lengths follow it. The line only takes the space the
+     heading leaves (a heading never wraps to make room for it) and, being never short, it is not
+     drawn at all when that space is under 2em, e.g. a heading that fills a phone's width. */
+  .heading-rule {
+    display: flex;
+    align-items: baseline;
+    align-items: last baseline;
+    column-gap: 0.4em;
+  }
+  .heading-rule > h2 {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .heading-rule-line {
+    flex: 1 0 0;
+    container-type: inline-size;
+    height: 1px;
+    /* Relative offset (layout, snapped to whole pixels) rather than a transform, so it stays crisp. */
+    position: relative;
+    top: calc(1px - 0.527em);
+  }
+  .heading-rule-line::before {
+    content: "";
+    display: block;
+    height: 1px;
+    background: rgb(var(--c-rule));
+  }
+  /* em here is the container's: the heading size. */
+  @container (max-width: 2em) {
+    .heading-rule-line::before {
+      display: none;
+    }
+  }
+
+  /* Running lockup (RunningWordmark; the brand kit's logo/web/running.css): the wordmark, then the pink
+     brush stroke running to the container's content edge. The stroke is the kit's tools/brush.py stroke as
+     a mask, generated at six aspect ratios (public/brand/stroke/stroke-<length/thickness>.svg); container
+     queries pick the one nearest the box, so it is never stretched by more than about a quarter. 1em
+     inside .running is the wordmark's height, so every length here is in wordmark heights: the stroke lands
+     0.1061em after the drawing, its top edge on the x-height, 0.2171em thick. Colour follows the theme. */
+  .running {
+    --kd-h: 1.045rem; /* the header wordmark's height: 0.76 x 22px */
+    font-size: var(--kd-h);
+    line-height: 1;
+    container-type: inline-size;
+  }
+  .running-row {
+    display: flex;
+    align-items: flex-start;
+  }
+  .running-row svg {
+    display: block;
+    flex: none;
+    height: 1em;
+    width: auto;
+  }
+  .running-row::after {
+    content: "";
+    flex: 1 1 0;
+    height: 0.2649em;
+    margin-top: 0.2766em;
+    margin-left: 0.1061em;
+    background: rgb(var(--c-pink));
+    -webkit-mask: url("/brand/stroke/stroke-400.svg") 0 0 / 100% 100% no-repeat;
+    mask: url("/brand/stroke/stroke-400.svg") 0 0 / 100% 100% no-repeat;
+  }
+  @container (max-width: 73.57em) {
+    .running-row::after {
+      -webkit-mask-image: url("/brand/stroke/stroke-250.svg");
+      mask-image: url("/brand/stroke/stroke-250.svg");
+    }
+  }
+  @container (max-width: 48.33em) {
+    .running-row::after {
+      -webkit-mask-image: url("/brand/stroke/stroke-160.svg");
+      mask-image: url("/brand/stroke/stroke-160.svg");
+    }
+  }
+  @container (max-width: 32.37em) {
+    .running-row::after {
+      -webkit-mask-image: url("/brand/stroke/stroke-100.svg");
+      mask-image: url("/brand/stroke/stroke-100.svg");
+    }
+  }
+  @container (max-width: 22.28em) {
+    .running-row::after {
+      -webkit-mask-image: url("/brand/stroke/stroke-64.svg");
+      mask-image: url("/brand/stroke/stroke-64.svg");
+    }
+  }
+  @container (max-width: 15.90em) {
+    .running-row::after {
+      -webkit-mask-image: url("/brand/stroke/stroke-40.svg");
+      mask-image: url("/brand/stroke/stroke-40.svg");
+    }
+  }
+  /* Never short: the stroke must be at least 2 x the wordmark's width (14.52 wordmark heights, 243px
+     here). Below that only the plain wordmark stays. */
+  @container (max-width: 14.52em) {
+    .running-row::after {
+      display: none;
+    }
   }
 
   /* Skip link: hidden until focused. */

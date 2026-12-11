@@ -1,9 +1,57 @@
-// The "kdentee." wordmark (M PLUS Rounded 1c 800, ink with a pink dot). Text only; wrap in a link
-// yourself. Size it with a text-[…] class (defaults to 22px).
-export default function Wordmark({ className = "text-[1.375rem]" }: { className?: string }) {
+// The drawn "kdentee" wordmark (Kdentee brand kit, 2026-12: logo/web/wordmark-currentcolor.svg).
+// Outlines, never live text; it takes the colour of its text (ink by default). The standalone
+// wordmark never carries the stroke (see RunningWordmark for the lockup whose stroke meets an edge).
+// Size it with a text-[…] class: the drawing is 0.76em high (ascender 750 + overshoot 10 units at
+// 1000 per em), so it matches lowercase letters set at that size. Defaults to 22px.
+const VIEWBOX = "0 0 3651.2 760";
+const PATH =
+  "M702.8 760Q796 760 860.4 686Q861.9 684.4 862.6 684.4Q863.4 684.4 863.4 685.4L863.8 693Q864.8 717 881.3 733.5Q897.8 750 921.8 750H947.7Q970.7 750 987.4 733Q1004.1 716 1004.1 693V57Q1004.1 34 987.4 17Q970.7 0 947.7 0H911.7Q888.7 0 872 17Q855.2 34 855.2 57V281.5Q855.2 282.5 854.2 282.5Q853.2 282.5 852.2 281.5Q786.2 220 702.8 220Q609.4 220 553.7 290.2Q498 360.5 498 490Q498 616.1 555.9 688.1Q613.8 760 702.8 760ZM56.5 750H92.4Q115.4 750 132.1 733Q148.8 716 148.8 693V532Q148.8 531 149.8 531Q150.8 531 151.4 532L296.6 714.4Q325 750 370.2 750H439.9Q456.5 750 464 735Q471.5 720 461.1 706.5L281.7 485.6Q277.7 480 281.7 475.2L459.1 272.5Q470.1 260 463 245Q455.9 230 439.9 230H370.2Q325 230 295.8 264.5L151.4 433.6L149.7 434.2Q148.8 434.2 148.8 433.4V57Q148.8 34 132.1 17Q115.4 0 92.4 0H56.5Q33.5 0 16.7 17Q0 34 0 57V693Q0 716 16.7 733Q33.5 750 56.5 750ZM1375.1 760Q1436.2 760 1493.2 748.5Q1516.3 744.6 1530.9 725.4Q1545.6 706.2 1545.6 681.1Q1545.6 660.9 1529.5 648.8Q1513.5 636.8 1493.8 641.8Q1440.5 655.7 1395.5 655.7Q1325.1 655.7 1289.2 629Q1253.4 602.4 1245.8 541.9Q1244.9 537.6 1246.6 535.3Q1248.5 532.9 1253.4 532.9H1523.1Q1547.1 532.9 1565.4 516.7Q1583.7 500.4 1583.2 476.4Q1578.3 220 1347.5 220Q1225.7 220 1161.4 289.3Q1097 358.5 1097 490Q1097 622.4 1169.2 691.2Q1241.3 760 1375.1 760ZM2904 760Q2965.2 760 3022.3 748.5Q3045.3 744.6 3059.9 725.4Q3074.5 706.2 3074.5 681.1Q3074.5 660.9 3058.5 648.8Q3042.5 636.8 3022.8 641.8Q2969.5 655.7 2924.5 655.7Q2854.1 655.7 2818.2 629Q2782.4 602.4 2774.8 541.9Q2773.9 537.6 2775.6 535.3Q2777.5 532.9 2782.4 532.9H3052.1Q3076.1 532.9 3094.4 516.7Q3112.7 500.4 3112.2 476.4Q3107.3 220 2876.5 220Q2754.8 220 2690.4 289.3Q2626 358.5 2626 490Q2626 622.4 2698.2 691.2Q2770.3 760 2904 760ZM3443 760Q3504.2 760 3561.3 748.5Q3584.3 744.6 3598.9 725.4Q3613.5 706.2 3613.5 681.1Q3613.5 660.9 3597.5 648.8Q3581.5 636.8 3561.8 641.8Q3508.5 655.7 3463.5 655.7Q3393.1 655.7 3357.2 629Q3321.4 602.4 3313.8 541.9Q3312.9 537.6 3314.6 535.3Q3316.5 532.9 3321.4 532.9H3591.1Q3615.1 532.9 3633.4 516.7Q3651.7 500.4 3651.2 476.4Q3646.3 220 3415.5 220Q3293.8 220 3229.4 289.3Q3165 358.5 3165 490Q3165 622.4 3237.2 691.2Q3309.3 760 3443 760ZM1724.5 750H1760.4Q1783.4 750 1800.1 733Q1816.8 716 1816.8 693V435.2Q1816.8 399 1848.8 367.6Q1880.8 336.2 1918.5 336.2Q1964.1 336.2 1981.7 361Q1999.3 385.7 1999.3 452.5V693Q1999.3 716 2016 733Q2032.8 750 2055.8 750H2087.7Q2110.7 750 2127.4 733Q2144.1 716 2144.1 693V445.2Q2144.1 323 2103.4 271.5Q2062.8 220 1971.8 220Q1880.7 220 1814.4 294Q1812.8 295.5 1812.1 295.5Q1811.4 295.5 1811.4 294.5L1810.8 287Q1809.8 263 1793.3 246.5Q1776.8 230 1752.8 230H1724.5Q1701.5 230 1684.7 247Q1668 264 1668 287V693Q1668 716 1684.7 733Q1701.5 750 1724.5 750ZM2564.5 334Q2577.2 334 2583.6 327.6Q2589.9 321.3 2589.9 308.6V255.4Q2589.9 242.7 2583.6 236.3Q2577.2 230 2564.5 230H2416Q2412.2 230 2409.6 227.4Q2407 224.7 2407 221V45.6Q2407 22.8 2395.6 11.4Q2384.2 0 2361.3 0H2303.6Q2280.8 0 2269.4 11.4Q2258 22.8 2258 45.6V564.5Q2258 674.8 2298.4 717.4Q2338.8 760 2438.5 760Q2471 760 2507.8 756Q2531 753.4 2546.3 728.2Q2561.7 703 2561.7 688.8Q2561.7 668.7 2545.6 656.5Q2529.5 644.4 2508.3 647Q2496.3 649 2474 649Q2432.2 649 2419.6 631.1Q2407 613.2 2407 549.3V343Q2407 339.3 2409.6 336.6Q2412.2 334 2416 334ZM751.1 331Q794.2 331 826 359.8Q857.8 388.6 857.8 425.3V554.7Q857.8 591.4 826 620.2Q794.2 649 751.1 649Q701.9 649 673.1 609.5Q644.3 570.1 644.3 490Q644.3 331 751.1 331ZM2879 321.8Q2968 321.8 2972 432.5Q2972 441 2963.5 441H2782.3Q2774.8 441 2774.8 433Q2781.3 373.3 2806.3 347.5Q2831.3 321.8 2879 321.8ZM3418 321.8Q3507 321.8 3511 432.5Q3511 441 3502.5 441H3321.3Q3313.8 441 3313.8 433Q3320.3 373.3 3345.3 347.5Q3370.3 321.8 3418 321.8ZM1350.1 321.8Q1439 321.8 1443 432.5Q1443 441 1434.5 441H1253.3Q1245.8 441 1245.8 433Q1252.3 373.3 1277.3 347.5Q1302.3 321.8 1350.1 321.8Z";
+
+export default function Wordmark({
+  className = "text-[1.375rem]",
+  title = "Kdentee",
+}: {
+  className?: string;
+  /** Accessible name. Pass null when a surrounding link already names it. */
+  title?: string | null;
+}) {
   return (
-    <span className={`font-wordmark font-extrabold leading-none tracking-[-0.01em] text-ink ${className}`}>
-      kdentee<span className="text-pink">.</span>
+    <span className={`inline-block leading-none text-ink ${className}`}>
+      <WordmarkSvg title={title} className="block h-[0.76em] w-auto" />
     </span>
+  );
+}
+
+export function WordmarkSvg({ title, className }: { title?: string | null; className?: string }) {
+  return (
+    <svg
+      viewBox={VIEWBOX}
+      className={className}
+      fill="currentColor"
+      focusable="false"
+      {...(title ? { role: "img", "aria-label": title } : { "aria-hidden": true })}
+    >
+      <path d={PATH} />
+    </svg>
+  );
+}
+
+// The running lockup: the wordmark, then the brand's pink brush stroke (landing where the t's crossbar
+// sits) running to the right edge of whatever contains it. Never short: below 2 x the wordmark's width
+// the stroke is dropped and the plain wordmark stays (.running in app/globals.css). Set the height
+// with --kd-h.
+export function RunningWordmark({
+  className = "",
+  title = "Kdentee",
+}: {
+  className?: string;
+  title?: string | null;
+}) {
+  return (
+    <div className={`running ${className}`}>
+      <div className="running-row text-ink">
+        <WordmarkSvg title={title} />
+      </div>
+    </div>
   );
 }

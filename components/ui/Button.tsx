@@ -2,14 +2,16 @@ import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 // The primary action. Pass `href` for a link (internal → next/link), omit it for a <button>.
+// Colours come from --btn-bg / --btn-bg-hover / --btn-fg (app/globals.css): ink by default, pink
+// with ?button=pink while the two drafts are compared.
 type Common = { children: ReactNode; className?: string; variant?: "primary" };
 type AsLink = Common & { href: string; external?: boolean };
 type AsButton = Common & { href?: undefined } & ButtonHTMLAttributes<HTMLButtonElement>;
 
 export const buttonClasses =
-  "inline-flex min-h-11 select-none items-center justify-center rounded-control bg-pink px-5 py-2.5 " +
-  "font-medium leading-tight text-white transition-[background-color,transform] duration-150 ease-out " +
-  "hover:bg-pink-deep active:scale-[0.97] active:bg-pink-deep disabled:pointer-events-none disabled:opacity-60";
+  "inline-flex min-h-11 select-none items-center justify-center rounded-control bg-[color:var(--btn-bg)] px-5 py-2.5 " +
+  "font-medium leading-tight text-[color:var(--btn-fg)] transition-[background-color,transform] duration-150 ease-out " +
+  "hover:bg-[color:var(--btn-bg-hover)] active:scale-[0.97] active:bg-[color:var(--btn-bg-hover)] disabled:pointer-events-none disabled:opacity-60";
 
 export default function Button(props: AsLink | AsButton) {
   const cls = `${buttonClasses} ${props.className ?? ""}`;

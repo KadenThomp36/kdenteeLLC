@@ -16,8 +16,13 @@ Tailwind 3. Pages: `/`, `/work`, `/services`, `/about`, `/contact` (`/portfolio`
 ## Conventions
 - Design system (2026 redesign): quiet, light, typographic. `docs/redesign-brief.md` is the source of
   truth for tokens, layout, motion rules and final copy. Paper `#F4F4F4` page, ink text, one pink
-  (`#D81B60`) used only for the primary button, link underlines and focus rings. Onest everywhere;
-  M PLUS Rounded 1c 800 for the wordmark only. No cards, gradients, glows or scroll animations.
+  (`#D81B60`) used only for the brush stroke (footer running lockup, hero underline), the nav bar,
+  link underlines and focus rings. Buttons are ink. Onest everywhere; the wordmark is the brand kit's drawn SVG
+  (`/root/projects/kdentee-brand`), never live text, no dot. No cards, gradients, glows or scroll animations.
+- Brand 2026-12 (branch `brand-2026-12`, draft): the header is the wordmark alone. The footer's running
+  lockup is the wordmark and the kit's brush stroke to the container edge (a CSS mask, variants in
+  `public/brand/stroke/` copied from the kit's `logo/web/stroke/`, picked by container query), never
+  short. Heading rules, the nav bar and link underlines stay straight CSS lines. No draft query toggles.
 - Light and dark themes: every colour is a CSS variable with a light and a dark value in
   `app/globals.css`. Light is the default (no `data-theme` on `<html>`); visitors can pick Dark
   or Auto in the footer (`lib/theme.ts`, `components/layout/ThemeToggle.tsx`), which sets
@@ -29,9 +34,9 @@ Tailwind 3. Pages: `/`, `/work`, `/services`, `/about`, `/contact` (`/portfolio`
 - `tailwind.config.ts` ends with `module.exports` on purpose: on Node 24 the dev server cannot
   reload it if it uses `export default`.
 - Tokens live in `tailwind.config.ts` (colours, `text-h1/h2/h3/lede/body/small`, `rounded-control/image`,
-  `max-w-container/prose/heading`); global styles, the hero entrance and the construction tape in
-  `app/globals.css`. Build pages from `components/ui/` (Container, Section, PageIntro, Prose, Button,
-  TextLink, LedgerRows, BrowserShot, ConstructionShot, Quote, Wordmark); site facts in `lib/site.ts`,
+  `max-w-container/prose/heading`); global styles, the heading rule, the running lockup, the hero
+  entrance and the construction tape in `app/globals.css`. Build pages from `components/ui/` (Container, Section, PageIntro, Prose, Button,
+  TextLink, LedgerRows, BrowserShot, ConstructionShot, Quote, Wordmark / RunningWordmark); site facts in `lib/site.ts`,
   township prices in `lib/plans.ts`.
 - Contact form posts to Web3Forms from the client (`app/contact/page.tsx`). That access key is
   public by design. Any real secret goes in `.env.local` (gitignored), never in code.

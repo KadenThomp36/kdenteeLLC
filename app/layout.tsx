@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Onest } from "next/font/google";
-import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
@@ -14,15 +13,6 @@ const onest = Onest({
   weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-onest",
-});
-
-// Wordmark only: a Latin subset (10 KB) of M PLUS Rounded 1c 800.
-const wordmark = localFont({
-  src: "../public/fonts/mplus-rounded-1c-800-latin.woff2",
-  weight: "800",
-  display: "swap",
-  variable: "--font-wordmark",
-  fallback: ["system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -53,10 +43,11 @@ export const viewport: Viewport = {
   ],
 };
 
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // suppressHydrationWarning: themeInitScript sets data-theme on <html> before React hydrates.
-    <html lang="en" className={`${onest.variable} ${wordmark.variable}`} suppressHydrationWarning>
+    <html lang="en" className={onest.variable} suppressHydrationWarning>
       <head>
         {/* Before first paint: apply a stored theme choice so it never flashes the wrong one. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

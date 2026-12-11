@@ -47,6 +47,7 @@ export default function AboutPage() {
                 I’m Kaden Thompson. I’m a software engineer by trade, and Kdentee is the company I run
                 on my own.
               </p>
+              <p>Kdentee is how you say Kaden T.</p>
               <p>
                 Building things is also what I do for fun. I run my own servers at home, wrote a web
                 browser for my Mac, and publish open source dashboard cards for Home Assistant.

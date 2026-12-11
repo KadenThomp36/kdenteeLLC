@@ -50,7 +50,6 @@ const config: Config = {
     },
     fontFamily: {
       sans: ["var(--font-onest)", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-      wordmark: ["var(--font-wordmark)", "var(--font-onest)", "system-ui", "sans-serif"],
     },
     // Fluid between the brief's mobile (360px) and desktop (1200px) sizes.
     fontSize: {

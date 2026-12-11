@@ -31,8 +31,8 @@ dark value, exposed to Tailwind in `tailwind.config.ts`.
 | `ink` | `#201A23` | `#F2EFF3` | Headings and primary text |
 | `graphite` | `#5E5763` | `#A9A1AE` | Secondary text |
 | `rule` | `#E1DEE2` | `#332D38` | 1px dividers and borders |
-| `pink` | `#D81B60` | same | The one brand colour: primary buttons, link underlines, the dot in the wordmark, focus rings, `::selection` |
-| `pink-deep` | `#AD1457` | same | Hover/active of pink buttons only |
+| `pink` | `#D81B60` | same | The one brand colour: the line (heading rules excepted, see below), the nav and theme bars, link underlines, focus rings, `::selection`; the primary button only in draft A |
+| `pink-deep` | `#AD1457` | same | Hover/active of the pink button (draft A) only |
 | `pink-text` | `#AD1457` | `#F06A99` | Pink text or borders on the page background (form errors, invalid fields) |
 | `tape` | `#F7C600` | same | Only the "under construction" tape |
 | `white` | `#FFFFFF` | same | Text on the pink button |
@@ -51,12 +51,29 @@ switch instantly, with no colour transition. Use the `dark:` Tailwind variant on
 token is not enough. Screenshots of client sites, the Koan banner and the About portrait are
 pictures of light things and stay as they are in dark.
 
-Pink is rare. On any screen it should appear on one button, link underlines, and nothing else.
-The one exception is the drawn underline beneath "Kdentee" in the home hero (`DrawnUnderline`):
-a single hand-made-looking stroke, never a scribble and never repeated elsewhere. Two versions
-are kept and chosen with the `variant` prop: `brush` (in use: an ink-brush sweep like one stroke
-of an enso, solid where it lands and breaking into dry streaks as it lifts) and `marker` (one
-pass of a thick felt-tip pen: even width, round ends).
+Pink is rare. On any screen it appears as the line (the footer's running lockup), the nav bar,
+link underlines and, only in button draft A, one button. Nothing else.
+
+**Brand 2026-12 (branch `brand-2026-12`, a draft).** The identity is now the drawn `kdentee`
+wordmark and **the stroke**: one brush sweep that lands where the t's crossbar sits and runs to the
+edge of its format, never short (it replaced the geometric line on 2026-12-11). The brand kit
+(`/root/projects/kdentee-brand`, see `logo/NOTES.md`) is the source for the logo, icons and stroke
+rules. On this site:
+- `Wordmark` is the drawn wordmark as inline SVG in `currentColor`, never live text, no dot. The
+  header is the wordmark alone: no stroke.
+- Section headings carry the **heading rule** (`.heading-rule`): 1px `rule` colour from the
+  heading to the container edge, its top edge on the heading's x-height (0.527em). It takes
+  only the room the heading leaves and is not drawn under 2em. It replaces the rule above a
+  section; sections without a heading keep the plain rule. It is a rule, not the brand stroke.
+- The footer opens with the **running lockup** (`RunningWordmark`, `.running`): the wordmark,
+  then the pink brush stroke to the container edge, dropped below 2 x the wordmark's width. The
+  stroke is a CSS mask filled with `rgb(var(--c-pink))`; the mask is the kit's stroke generated at
+  six aspect ratios (`public/brand/stroke/stroke-<aspect>.svg`, copied from the kit's
+  `logo/web/stroke/`), and container queries pick the nearest so it is never visibly stretched.
+- The nav bar and link underlines stay straight, 1.5px.
+- Primary button: ink (`--btn-*` variables in `globals.css`).
+- The hero keeps the animated pink brush underline beneath "Kdentee" (`DrawnUnderline`, the
+  `brush` variant; the kit's stroke generator was ported from `docs/underline-brush-path.py`).
 No pink headings, no pink words inside headings, no tinted backgrounds, no glows, no shadows on
 cards or buttons. The only gradients allowed are the mask fade on the hero portrait and the
 sheen on the construction tape.
@@ -64,8 +81,8 @@ sheen on the construction tape.
 ### Type
 
 - **Onest** (Google, via `next/font/google`, weights 400, 500, 600) for everything.
-- **M PLUS Rounded 1c 800** (already in `public/fonts/`, load only that file via
-  `next/font/local`) for the wordmark only: `kdentee` in ink followed by a pink `.`.
+- The wordmark is drawn (outlines made from M PLUS Rounded 1c in the brand kit), inline SVG, not a
+  font. No wordmark font is loaded.
 - Headings are weight 500, never bolder. Letter-spacing `-0.03em` on h1, `-0.02em` on h2, `0` below.
   `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs.
 - Scale (desktop / mobile px): h1 60 / 36, line-height 1.05. h2 36 / 28, line-height 1.15.
@@ -81,7 +98,7 @@ sheen on the construction tape.
 
 - One container: max-width 1120px, gutters 24px mobile / 40px from 768px up.
 - Everything is left-aligned. Nothing is centred.
-- Sections are separated by a full-container 1px `rule` line, with 96px vertical padding
+- Sections are separated by the heading rule (or, without a heading, a full-container 1px `rule` line), with 96px vertical padding
   desktop / 56px mobile. More space above a heading than below it.
 - **The one repeated layout idea: ledger rows.** A row is a two-column grid: a short label or
   h3 on the left (about 240px), text on the right, with a 1px rule between rows. On mobile the
@@ -106,9 +123,6 @@ sheen on the construction tape.
   the hero text rises 8px and fades in with a short stagger (each under 300ms, whole sequence
   under 700ms), easing `cubic-bezier(0.23, 1, 0.32, 1)`, CSS only. Wrap it in
   `@media (prefers-reduced-motion: no-preference)`.
-- As part of that same moment, the underline beneath "Kdentee" is wiped on from the left once
-  the headline has landed (900ms, `cubic-bezier(0.3, 0, 0.1, 1)`, 380ms delay): quick through
-  the body of the stroke, slow as it finishes. It is fully visible when motion is reduced.
 - No scroll-triggered animation, no fade-up on sections, no hover lift on images.
 - Buttons: `transform: scale(0.97)` on `:active`, colour change on hover, transitions on
   `background-color, transform` only, 150ms ease-out. Never `transition: all`.
@@ -159,7 +173,7 @@ Put these in `components/ui/` unless noted:
 
 Header: wordmark (links home) left; nav right: Work, Services, About, Contact.
 
-Footer, one quiet row (stacks on mobile): "Kdentee LLC, Waterford, Michigan" · the email as a
+Footer: the running lockup (wordmark and the pink line to the container edge), then one quiet row (stacks on mobile): "Kdentee LLC, Waterford, Michigan" · the email as a
 link · "GitHub" linking to https://github.com/KadenThomp36 · "© {year}". Below the row, the Theme line (Light, Dark, Auto).
 
 ## Assets (already in place; do not regenerate)
